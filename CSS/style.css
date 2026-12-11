@@ -1,0 +1,312 @@
+/* =====================================================
+   POKEWORLD CSS
+   Theme: the colors of the Poké Ball and the Pokémon logo.
+   Red = Poké Ball, Blue = Pokémon logo, Yellow = Pikachu.
+   ===================================================== */
+
+/* COLOR VARIABLES: change these values to change the whole theme. */
+:root {
+    --red: #e3350d;
+    --dark-red: #b32808;
+    --blue: #3b4cca;
+    --dark-blue: #1d2a7a;
+    --yellow: #ffcb05;
+    --dark-yellow: #e0a800;
+    --navy: #1a1f3d;
+    --white: #ffffff;
+    --background: #f3f6ff;
+    --text: #222233;
+    --gray: #6b7090;
+}
+
+/* BASIC PAGE SETTINGS */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+    margin: 0;
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    line-height: 1.6;
+    color: var(--text);
+    background: var(--background);
+}
+img { max-width: 100%; }
+a { color: var(--blue); }
+.container { width: 90%; max-width: 1150px; margin: 0 auto; }
+.center { text-align: center; }
+
+/* NAVIGATION BAR */
+.top-header { background: var(--red); border-bottom: 5px solid var(--yellow); }
+.navigation { display: flex; justify-content: space-between; align-items: center; gap: 15px; padding: 14px 0; }
+.logo { color: var(--yellow); font-size: 26px; font-weight: bold; letter-spacing: 1px; text-decoration: none; text-shadow: 2px 2px 0 var(--dark-blue); }
+nav { display: flex; flex-wrap: wrap; gap: 8px; }
+nav a { padding: 6px 12px; color: var(--white); font-size: 15px; font-weight: bold; text-decoration: none; border-radius: 20px; }
+nav a:hover { color: var(--navy); background: var(--yellow); }
+
+/* HOME BANNER */
+.hero { padding: 90px 15px; text-align: center; color: var(--white); background: linear-gradient(135deg, var(--dark-blue), var(--blue) 60%, #5b6ee1); border-bottom: 5px solid var(--yellow); }
+.hero h1 { margin: 10px 0; font-size: 46px; }
+.hero p { max-width: 680px; margin: 15px auto 25px; }
+.small-title { color: var(--yellow); font-weight: bold; letter-spacing: 4px; }
+
+/* BUTTONS AND LINKS */
+.red-button, .yellow-button { display: inline-block; margin: 4px; padding: 11px 22px; border-radius: 30px; font-family: inherit; font-size: 16px; font-weight: bold; text-decoration: none; cursor: pointer; }
+.red-button { color: var(--white); background: var(--red); border: 2px solid var(--white); }
+.red-button:hover { background: var(--dark-red); }
+.yellow-button { color: var(--navy); background: var(--yellow); border: 2px solid var(--navy); }
+.yellow-button:hover { background: var(--dark-yellow); }
+.clear-link, .plain-link { margin-left: 12px; color: var(--red); font-weight: bold; }
+
+/* CONTENT SECTIONS */
+.section { padding-top: 55px; padding-bottom: 55px; }
+.section h1, .section h2 { margin: 0 0 15px; color: var(--blue); text-align: center; }
+.section h1 { font-size: 36px; }
+.section h2 { font-size: 30px; }
+.intro { max-width: 780px; margin: 0 auto 30px; text-align: center; }
+
+/* POKÉ BALL GAME SECTION */
+.catch-section { background: var(--yellow); border-bottom: 5px solid var(--navy); }
+.catch-section h2 { color: var(--navy); }
+.catch-area { display: flex; flex-direction: column; align-items: center; }
+
+/* The Poké Ball is drawn with CSS: red top, white bottom, black belt, center button. */
+.pokeball {
+    position: relative;
+    width: 170px;
+    height: 170px;
+    padding: 0;
+    border: 8px solid var(--navy);
+    border-radius: 50%;
+    background: linear-gradient(to bottom, var(--red) 0%, var(--red) 46%, var(--navy) 46%, var(--navy) 54%, var(--white) 54%, var(--white) 100%);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+    animation: wobble 2.5s infinite;
+}
+.pokeball:hover { transform: scale(1.06); }
+.pokeball:focus { outline: 4px solid var(--blue); outline-offset: 4px; }
+.pokeball-button {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 52px;
+    height: 52px;
+    margin: -26px 0 0 -26px;
+    background: var(--white);
+    border: 8px solid var(--navy);
+    border-radius: 50%;
+}
+.pokeball.shake { animation: shake 0.8s; }
+.ball-hint { margin: 18px 0; color: var(--navy); font-weight: bold; text-align: center; }
+
+@keyframes wobble {
+    0%, 70%, 100% { transform: rotate(0deg); }
+    75% { transform: rotate(-10deg); }
+    85% { transform: rotate(10deg); }
+    95% { transform: rotate(-5deg); }
+}
+@keyframes shake {
+    0%, 100% { transform: rotate(0deg); }
+    15% { transform: rotate(-25deg); }
+    30% { transform: rotate(25deg); }
+    45% { transform: rotate(-20deg); }
+    60% { transform: rotate(20deg); }
+    80% { transform: rotate(-8deg); }
+}
+
+/* The game box that appears after the ball is clicked */
+.quiz-panel { width: 100%; max-width: 560px; padding: 25px; text-align: center; background: var(--white); border: 4px solid var(--navy); border-radius: 18px; box-shadow: 0 8px 0 var(--navy); }
+.quiz-panel[hidden], .detail-link[hidden] { display: none; }
+.mystery-picture { width: 230px; height: 230px; max-width: 100%; margin: 0 auto 10px; background: radial-gradient(circle, #ffffff 0%, #dfe6ff 100%); border-radius: 50%; }
+.mystery-picture img { width: 100%; height: 100%; object-fit: contain; }
+.silhouette { filter: brightness(0); }
+.revealed { filter: none; transition: filter 0.6s; }
+.game-question { margin: 5px 0 15px; color: var(--navy); font-size: 22px; font-weight: bold; }
+.options-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.option-button { padding: 12px 8px; color: var(--navy); background: var(--white); border: 3px solid var(--blue); border-radius: 12px; font-family: inherit; font-size: 16px; font-weight: bold; cursor: pointer; }
+.option-button:hover:enabled { color: var(--white); background: var(--blue); }
+.option-button.right { color: var(--white); background: #2e9e4f; border-color: #2e9e4f; }
+.option-button.wrong { color: var(--white); background: var(--red); border-color: var(--red); }
+.option-button:disabled { cursor: not-allowed; }
+.game-message { min-height: 28px; margin: 12px 0 5px; font-weight: bold; }
+.game-message.good { color: #2e9e4f; }
+.game-message.bad { color: var(--red); }
+.detail-link { display: inline-block; margin: 0 8px 10px; color: var(--blue); font-weight: bold; }
+
+/* TYPES */
+.types-section { background: var(--white); }
+.type-strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+.type-tile { display: flex; flex-direction: column; align-items: center; padding: 10px 5px; color: var(--navy); font-weight: bold; text-decoration: none; background: var(--background); border: 3px solid transparent; border-radius: 14px; }
+.type-tile img { width: 56px; height: 56px; }
+.type-tile:hover, .type-tile.active { background: var(--white); border-color: var(--blue); transform: translateY(-3px); }
+.type-badge { display: inline-flex; align-items: center; gap: 6px; margin: 3px 4px 3px 0; padding: 4px 14px 4px 5px; color: var(--navy); font-weight: bold; text-decoration: none; border: 2px solid var(--navy); border-radius: 30px; }
+.type-badge img { width: 26px; height: 26px; }
+.type-badge:hover { filter: brightness(1.1); }
+.type-results { margin-top: 40px; }
+.type-heading { display: flex; align-items: center; justify-content: center; gap: 15px; margin-bottom: 25px; padding: 12px; background: var(--white); border-bottom: 6px solid; border-radius: 12px; }
+.type-heading img { width: 70px; height: 70px; }
+.type-heading h2 { margin: 0; text-align: left; }
+.type-heading p { margin: 0; color: var(--gray); }
+
+/* SEARCH FORM */
+.search-form { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 10px; margin: 25px auto; }
+.search-form input { width: 300px; max-width: 100%; padding: 12px 18px; border: 3px solid var(--blue); border-radius: 30px; font-family: inherit; font-size: 16px; }
+.result-count { text-align: center; color: var(--gray); font-weight: bold; }
+
+/* POKÉMON COLLECTION AND CARDS */
+.collection-section { background: var(--background); }
+.pokemon-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; }
+.pokemon-card { display: block; padding: 14px 10px; color: var(--navy); text-align: center; text-decoration: none; background: var(--white); border-top: 5px solid var(--red); border-radius: 14px; box-shadow: 0 3px 8px rgba(29, 42, 122, 0.15); transition: transform 0.2s, box-shadow 0.2s; }
+.pokemon-card:hover { transform: translateY(-5px); border-top-color: var(--yellow); box-shadow: 0 8px 16px rgba(29, 42, 122, 0.3); }
+.pokemon-card img { display: block; width: 100%; max-width: 150px; height: 140px; margin: 0 auto; object-fit: contain; }
+.pokemon-card h3 { margin: 6px 0 0; font-size: 18px; }
+.no-results { grid-column: 1 / -1; padding: 20px; text-align: center; background: var(--white); border-radius: 10px; }
+.number { margin: 0; color: var(--gray); font-weight: bold; }
+
+/* REGIONS */
+.regions-section { background: var(--navy); }
+.regions-section h2 { color: var(--yellow); }
+.regions-section .intro { color: var(--white); }
+.region-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.region-card { display: block; overflow: hidden; color: var(--text); text-align: center; text-decoration: none; background: var(--white); border-bottom: 5px solid var(--red); border-radius: 12px; transition: transform 0.2s; }
+.region-card:hover { transform: translateY(-5px); border-bottom-color: var(--yellow); }
+.region-card img { display: block; width: 100%; height: 170px; padding: 7px; object-fit: contain; background: #e6ebff; }
+.region-card h3 { margin: 10px 10px 2px; color: var(--blue); }
+.region-card p { margin: 0 10px 14px; font-size: 14px; }
+
+/* REGION PAGE */
+.region-detail { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: start; margin-top: 20px; }
+.region-detail > img { width: 100%; background: var(--white); padding: 10px; border: 3px solid var(--blue); border-radius: 14px; }
+.region-text h2 { text-align: left; font-size: 24px; margin-top: 0; }
+.region-facts { padding: 15px 15px 15px 35px; background: var(--white); border-left: 5px solid var(--yellow); border-radius: 8px; }
+
+/* POKÉMON DETAIL PAGE */
+.detail-page { max-width: 950px; }
+.back-link { margin-left: 0; }
+.detail-top { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: center; padding: 25px; background: var(--white); border-top: 6px solid var(--red); border-radius: 16px; box-shadow: 0 4px 12px rgba(29, 42, 122, 0.15); }
+.detail-picture { text-align: center; background: radial-gradient(circle, #ffffff 0%, #dfe6ff 100%); border-radius: 50%; }
+.detail-picture img { width: 100%; max-width: 330px; }
+.detail-info h1 { margin: 0; text-align: left; }
+.detail-info h3 { margin: 18px 0 6px; color: var(--navy); }
+.stat-row { display: grid; grid-template-columns: 75px 40px 1fr; align-items: center; gap: 8px; margin: 6px 0; }
+.stat-name { font-weight: bold; font-size: 14px; }
+.stat-value { text-align: right; font-weight: bold; }
+.stat-bar { height: 14px; background: #e1e6f8; border-radius: 10px; overflow: hidden; }
+.stat-fill { height: 100%; background: linear-gradient(to right, var(--yellow), var(--red)); border-radius: 10px; }
+.stat-total { margin: 10px 0 0; }
+.detail-evolution { margin-top: 35px; padding: 25px; background: var(--white); border-radius: 16px; box-shadow: 0 4px 12px rgba(29, 42, 122, 0.15); }
+.prev-next { display: flex; justify-content: space-between; gap: 10px; margin-top: 30px; }
+
+/* EVOLUTION (left to right) */
+.evolution-card { margin: 20px 0; padding: 20px; text-align: center; background: var(--white); border-left: 6px solid var(--yellow); border-radius: 14px; box-shadow: 0 3px 8px rgba(29, 42, 122, 0.15); }
+.evolution-card h3 { margin: 0 0 10px; color: var(--red); }
+.evolution-row { display: flex; align-items: center; justify-content: center; gap: 10px; overflow-x: auto; padding: 5px 0; }
+.stage-group { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.stage-many { display: grid; grid-template-columns: repeat(3, auto); }
+.evolution-item { display: flex; flex-direction: column; align-items: center; width: 110px; padding: 6px; color: var(--navy); text-decoration: none; border: 3px solid transparent; border-radius: 12px; }
+.evolution-item:hover { background: var(--background); border-color: var(--blue); }
+.evolution-item.current { background: #fff6cc; border-color: var(--yellow); }
+.evolution-item img { width: 90px; height: 90px; object-fit: contain; }
+.evo-name { font-weight: bold; font-size: 14px; }
+.evo-number { color: var(--gray); font-size: 12px; }
+.evolution-arrow { color: var(--red); font-size: 34px; font-weight: bold; }
+.evolution-note { margin: 12px 0 0; color: var(--gray); font-size: 14px; }
+
+/* QUIZ */
+.quiz-page { max-width: 850px; }
+.question-box { margin: 20px 0; padding: 20px; background: var(--white); border-left: 6px solid var(--red); border-radius: 10px; box-shadow: 0 3px 8px rgba(29, 42, 122, 0.12); }
+.question-box h3 { margin-top: 0; color: var(--navy); }
+.answer-option { display: block; margin: 8px 0; padding: 8px 12px; background: var(--background); border: 2px solid transparent; border-radius: 8px; cursor: pointer; }
+.answer-option:hover { border-color: var(--blue); }
+.answer-option input { margin-right: 8px; accent-color: var(--red); }
+.answer-option.correct { background: #d8f5e0; border-color: #2e9e4f; }
+.answer-option.wrong { background: #fddcd6; border-color: var(--red); }
+.score-box { margin: 25px 0; padding: 20px; color: var(--white); text-align: center; background: var(--blue); border: 4px solid var(--yellow); border-radius: 14px; }
+.score-box h2 { color: var(--yellow); }
+
+/* BANNER AT THE BOTTOM OF THE HOME PAGE */
+.quiz-banner { padding: 50px 15px; color: var(--white); text-align: center; background: var(--blue); border-top: 5px solid var(--yellow); }
+.quiz-banner h2 { color: var(--yellow); }
+
+/* FOOTER */
+.footer { padding: 35px 15px 25px; color: var(--white); text-align: center; background: var(--navy); border-top: 5px solid var(--red); }
+.footer h3 { margin: 0; color: var(--yellow); font-size: 26px; }
+.created-by { margin: 4px 0 20px; font-weight: bold; }
+.footer-columns { display: flex; justify-content: center; flex-wrap: wrap; gap: 40px; margin-bottom: 20px; text-align: left; }
+.footer-columns h4 { margin: 0 0 8px; color: var(--yellow); }
+.footer-columns ul { margin: 0; padding-left: 18px; font-size: 14px; }
+.footer a { color: #aab6ff; }
+.footer a:hover { color: var(--yellow); }
+.footer small { display: block; color: #b8bdd9; }
+
+/* TABLET */
+@media (max-width: 900px) {
+    .pokemon-grid { grid-template-columns: repeat(3, 1fr); }
+    .region-grid { grid-template-columns: repeat(2, 1fr); }
+    .type-strip { grid-template-columns: repeat(3, 1fr); }
+    .navigation { flex-direction: column; }
+    nav { justify-content: center; }
+    .detail-top, .region-detail { grid-template-columns: 1fr; }
+    .detail-picture { max-width: 320px; margin: 0 auto; }
+}
+
+/* PHONE */
+@media (max-width: 600px) {
+    .hero { padding: 60px 15px; }
+    .hero h1 { font-size: 30px; }
+    .section h1 { font-size: 28px; }
+    .section { padding-top: 40px; padding-bottom: 40px; }
+    .pokemon-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .region-grid { grid-template-columns: 1fr; }
+    .type-strip { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .type-tile img { width: 44px; height: 44px; }
+    .options-grid { grid-template-columns: 1fr; }
+    .pokeball { width: 140px; height: 140px; }
+    .evolution-row { justify-content: flex-start; }
+    .evolution-item { width: 90px; }
+    .evolution-item img { width: 70px; height: 70px; }
+    .stat-row { grid-template-columns: 65px 35px 1fr; }
+    .footer-columns { flex-direction: column; gap: 15px; }
+}
+
+
+/* =====================================================
+   BOOTSTRAP NAVIGATION ADJUSTMENTS
+   Bootstrap handles opening and closing the mobile menu.
+   These rules keep the menu consistent with the PokéWorld theme.
+   ===================================================== */
+.top-header .navbar {
+    padding: 0;
+}
+
+.top-header .navbar-nav {
+    align-items: center;
+    gap: 8px;
+}
+
+.top-header .navbar-toggler {
+    border: 2px solid var(--yellow);
+}
+
+.top-header .navbar-toggler:focus {
+    box-shadow: 0 0 0 3px rgba(255, 203, 5, 0.35);
+}
+
+.top-header .navbar-nav .nav-link {
+    padding: 6px 12px;
+    color: var(--white);
+    font-size: 15px;
+    font-weight: bold;
+    border-radius: 20px;
+}
+
+.top-header .navbar-nav .nav-link:hover,
+.top-header .navbar-nav .nav-link:focus {
+    color: var(--navy);
+    background: var(--yellow);
+}
+
+@media (max-width: 991px) {
+    .top-header .navbar-nav {
+        align-items: stretch;
+        padding: 10px 0 14px;
+    }
+}
